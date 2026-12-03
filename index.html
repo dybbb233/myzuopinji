@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景由心生 · 境造自然 — 张保成 景观设计作品集</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ============ 基础 ============ */
+:root{
+  --ink:#141A16;
+  --ink-2:#2C342E;
+  --paper:#F6F4EE;
+  --paper-2:#EEEAE0;
+  --moss:#4E6350;
+  --moss-l:#7C8F79;
+  --wood:#A8875A;
+  --line:rgba(20,26,22,.14);
+  --line-s:rgba(20,26,22,.08);
+  --muted:#77807A;
+  --max:1220px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--moss);color:#fff}
+
+.serif{font-family:"Noto Serif SC",Georgia,"Songti SC",serif}
+
+/* 顶部进度条 */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--moss);z-index:120;transition:width .1s linear}
+
+/* ============ 导航 ============ */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,56px);
+  transition:background .45s var(--ease),padding .45s var(--ease),box-shadow .45s var(--ease);
+}
+header.nav.on{
+  background:rgba(246,244,238,.86);
+  backdrop-filter:blur(14px);
+  padding:14px clamp(20px,4vw,56px);
+  box-shadow:0 1px 0 var(--line-s);
+}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.18em}
+.brand b{font-family:"Noto Serif SC",serif;font-weight:600;font-size:15px;letter-spacing:.24em}
+.brand i{display:block;width:22px;height:1px;background:var(--ink);opacity:.5}
+nav.links{display:flex;gap:clamp(16px,2.4vw,34px);font-size:12.5px;letter-spacing:.14em}
+nav.links a{position:relative;padding:4px 0;color:var(--ink-2);opacity:.75;transition:opacity .3s}
+nav.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
+nav.links a:hover{opacity:1}
+nav.links a:hover::after{width:100%}
+header.nav.ondark{background:rgba(20,26,22,.88)}
+header.nav.ondark .brand,header.nav.ondark nav.links a{color:#EDEBE3}
+header.nav.ondark .brand i{background:#EDEBE3}
+
+/* ============ 封面 ============ */
+.hero{
+  min-height:100svh;display:grid;grid-template-columns:1.12fr .88fr;
+  align-items:center;gap:0;padding:0 clamp(20px,4vw,56px);
+  position:relative;
+}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.hero-left{padding:120px 0 90px}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
+.kicker em{font-style:normal;display:block;width:38px;height:1px;background:var(--moss-l)}
+h1.display{
+  font-family:"Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(46px,7.4vw,104px);
+  line-height:1.1;letter-spacing:.02em;margin:34px 0 0;
+}
+h1.display span{display:block;color:var(--moss)}
+.hero-sub{
+  margin-top:30px;font-size:14px;letter-spacing:.22em;color:var(--ink-2);opacity:.72;
+}
+.hero-line{width:64px;height:1px;background:var(--line);margin:44px 0 26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;font-size:12.5px;color:var(--muted);letter-spacing:.1em}
+.hero-meta b{color:var(--ink);font-weight:500}
+
+/* 右侧竖向滚动图 */
+.hero-right{position:relative;height:calc(100svh - 96px);margin-top:96px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);}
+.track{display:flex;flex-direction:column;gap:14px;animation:up 52s linear infinite}
+.track img{width:100%;height:clamp(320px,46vh,520px);object-fit:cover;object-position:center top;filter:saturate(.94) contrast(1.02)}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+
+.scrollcue{position:absolute;left:clamp(20px,4vw,56px);bottom:34px;display:flex;align-items:center;gap:12px;
+  font-size:10.5px;letter-spacing:.3em;color:var(--muted);z-index:2}
+.scrollcue em{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--ink),transparent);animation:drop 2s infinite}
+@keyframes drop{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ============ 通用版心 ============ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+section.band{padding:clamp(80px,11vh,140px) 0;scroll-margin-top:70px}
+
+/* 小标题 */
+.sec-label{display:flex;align-items:baseline;gap:18px;margin-bottom:56px}
+.sec-label span{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+.sec-label i{flex:1;height:1px;background:var(--line-s)}
+
+/* ============ 简历 ============ */
+.resume{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,80px)}
+.resume h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,3.4vw,44px);font-weight:600;line-height:1.35;letter-spacing:.02em}
+.resume h2 em{font-style:normal;color:var(--moss)}
+.resume .who{margin-top:24px;font-size:14px;color:var(--muted);letter-spacing:.08em;line-height:2.1}
+.resume .who b{color:var(--ink);font-weight:500}
+.rblock{margin-top:36px}
+.rblock h4{font-size:11px;letter-spacing:.28em;color:var(--moss);text-transform:uppercase;margin-bottom:14px}
+.rblock ul{list-style:none;font-size:14px;color:var(--ink-2);line-height:2.05}
+.rblock ul li{display:flex;gap:14px}
+.rblock ul li span:first-child{color:var(--muted);min-width:74px;font-size:12.5px;letter-spacing:.04em}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{font-size:12px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+
+/* ============ 目录 ============ */
+.idx{border-top:1px solid var(--line)}
+.idx-row{
+  display:grid;grid-template-columns:74px 1fr 210px 34px;align-items:center;
+  padding:22px 8px;border-bottom:1px solid var(--line-s);
+  transition:background .35s var(--ease),padding .35s var(--ease);
+}
+.idx-row:hover{background:var(--paper-2);padding-left:20px}
+.idx-no{font-family:"Noto Serif SC",serif;font-size:15px;color:var(--moss-l);letter-spacing:.06em}
+.idx-cn{font-family:"Noto Serif SC",serif;font-size:clamp(17px,1.7vw,22px);font-weight:600;letter-spacing:.02em}
+.idx-type{font-size:11.5px;color:var(--muted);letter-spacing:.12em;text-align:right}
+.idx-ar{text-align:right;color:var(--moss);opacity:0;transform:translate(-6px,0);transition:.35s var(--ease)}
+.idx-row:hover .idx-ar{opacity:1;transform:none}
+
+#peek{position:fixed;width:200px;height:260px;object-fit:cover;object-position:center top;pointer-events:none;
+  opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .35s,transform .35s var(--ease);
+  z-index:60;box-shadow:0 20px 50px rgba(20,26,22,.28);border:4px solid #fff}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* ============ 项目 ============ */
+.project{padding:clamp(70px,9vh,120px) 0;border-top:1px solid var(--line);position:relative;scroll-margin-top:78px}
+.project:first-of-type{border-top:none}
+.sec-head{display:flex;align-items:flex-start;gap:clamp(16px,3vw,34px);position:relative}
+.sec-num{
+  font-family:"Noto Serif SC",serif;font-size:clamp(52px,7vw,86px);line-height:.92;font-weight:400;
+  color:transparent;-webkit-text-stroke:1px rgba(78,99,80,.55);flex:0 0 auto;letter-spacing:-.01em;
+}
+.sec-txt{padding-top:6px}
+.sec-txt h2{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.2vw,40px);font-weight:600;line-height:1.3;letter-spacing:.02em}
+.sec-txt .en{margin-top:9px;font-size:10.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+
+.meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin:38px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.meta>div{padding:18px 22px 18px 0;border-right:1px solid var(--line-s)}
+.meta>div:last-child{border-right:none}
+.meta dt{font-size:10px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.meta dd{font-size:13.5px;color:var(--ink-2);letter-spacing:.03em}
+
+.lead{
+  margin:42px 0 0;max-width:67ch;font-size:clamp(14.5px,1.15vw,16.5px);
+  line-height:2.1;color:var(--ink-2);letter-spacing:.02em;
+}
+.lead::first-letter{font-family:"Noto Serif SC",serif;float:left;font-size:2.9em;line-height:.92;
+  padding:8px 12px 0 0;color:var(--moss);letter-spacing:0}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.tag{font-size:11.5px;letter-spacing:.11em;color:var(--moss);padding:4px 12px;
+  border:1px solid rgba(78,99,80,.28);border-radius:999px;background:rgba(78,99,80,.035)}
+
+/* 展板 */
+.board{margin:clamp(40px,5vw,64px) 0 0;cursor:zoom-in}
+.board .imgbox{overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 26px 60px -30px rgba(20,26,22,.4)}
+.board img{width:100%;transition:transform 1.2s var(--ease)}
+.board:hover img{transform:scale(1.012)}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  margin-top:11px;font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+.hint{font-size:10.5px;opacity:.65;white-space:nowrap}
+
+/* 效果图 */
+.shot-grid{display:grid;gap:clamp(12px,1.6vw,20px);margin-top:clamp(20px,2.4vw,30px)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.shot{cursor:zoom-in}
+.shot .imgbox,.dw .dw-img{overflow:hidden;background:#fff;border:1px solid var(--line-s)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s}
+.shot:hover img{transform:scale(1.035)}
+.shot figcaption,.dw figcaption{margin-top:9px;font-size:11px;letter-spacing:.08em}
+
+/* 竖版整图 · 完整显示 */
+.vert{max-width:860px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(2,1fr)}
+.vshot img{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff}
+.vshot .imgbox{background:#fff}
+
+/* 施工图 */
+.dw-group{margin-top:clamp(36px,4.5vw,56px)}
+.dw-head{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:clamp(16px,2vw,24px)}
+.dw-head span{font-size:10.5px;letter-spacing:.24em;color:var(--moss);font-variant-numeric:tabular-nums}
+.dw-head h3{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:600;letter-spacing:.1em;flex:1}
+.dw-head em{font-style:normal;font-size:10.5px;letter-spacing:.16em;color:var(--muted)}
+.dw-grid{display:grid;gap:clamp(12px,1.6vw,20px)}
+.dw{cursor:zoom-in}
+.dw .dw-img{padding:0;background:#fff}
+.dw img{width:100%;aspect-ratio:1.414/1;object-fit:contain;transition:transform 1s var(--ease)}
+.dw:hover img{transform:scale(1.02)}
+.dw figcaption{color:var(--ink-2);opacity:.8}
+
+/* ============ 封底 ============ */
+footer.end{background:var(--ink);color:#EDEBE3;padding:clamp(80px,12vh,150px) 0 42px;position:relative;overflow:hidden}
+footer.end .wrap{position:relative;z-index:2}
+footer.end .big{
+  font-family:"Noto Serif SC",serif;font-weight:600;
+  font-size:clamp(46px,10.5vw,140px);line-height:.96;letter-spacing:.12em;color:transparent;
+  -webkit-text-stroke:1.4px rgba(237,235,227,.62);
+}
+footer.end .thanks{margin-top:26px;font-size:14px;letter-spacing:.26em;color:rgba(237,235,227,.62)}
+.end-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:clamp(56px,8vh,90px);
+  padding-top:34px;border-top:1px solid rgba(237,235,227,.16)}
+.end-grid h5{font-size:10px;letter-spacing:.28em;color:rgba(237,235,227,.45);margin-bottom:12px;text-transform:uppercase}
+.end-grid p{font-size:13.5px;line-height:2;color:rgba(237,235,227,.85);letter-spacing:.05em}
+.end-grid .lb{display:inline-block;min-width:38px;font-size:11px;letter-spacing:.16em;color:rgba(237,235,227,.45)}
+.end-grid p b{font-weight:500;color:rgba(237,235,227,.95)}
+.end-grid a{color:rgba(237,235,227,.85);border-bottom:1px solid rgba(237,235,227,.22);padding-bottom:1px;transition:.3s}
+.end-grid a:hover{color:#fff;border-color:#fff}
+.end-grid>div:last-child p{font-size:12.5px;line-height:2.05;color:rgba(237,235,227,.72)}
+.copy{margin-top:clamp(50px,7vh,80px);font-size:10.5px;letter-spacing:.2em;color:rgba(237,235,227,.32);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* ============ 右侧页码轨 ============ */
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:80;
+  display:flex;flex-direction:column;gap:11px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:9px;height:15px;position:relative}
+.rail a::before{content:attr(data-t);font-size:9px;letter-spacing:.14em;color:var(--moss);
+  opacity:0;transform:translateX(4px);transition:.35s var(--ease);font-variant-numeric:tabular-nums}
+.rail i{display:block;width:12px;height:1px;background:var(--ink);opacity:.2;transition:.4s var(--ease)}
+.rail a:hover::before,.rail a.act::before{opacity:1;transform:none}
+.rail a:hover i{opacity:.65;width:18px}
+.rail a.act i{opacity:1;width:24px;background:var(--moss)}
+
+/* 返回顶部 */
+#top{position:fixed;right:22px;bottom:26px;width:42px;height:42px;border:1px solid var(--line);
+  border-radius:50%;display:grid;place-items:center;background:rgba(246,244,238,.9);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:.4s var(--ease);z-index:90;font-size:14px}
+#top.on{opacity:1;pointer-events:auto}
+#top:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ============ 灯箱 ============ */
+#lb{position:fixed;inset:0;z-index:200;background:rgba(12,16,13,.97);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--ease);padding:56px 20px 68px}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:94vw;max-height:82vh;object-fit:contain;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+#lb .cap{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;align-items:center;
+  gap:20px;color:rgba(255,255,255,.7);font-size:12px;letter-spacing:.14em}
+#lb .cap a{color:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px;transition:.3s}
+#lb .cap a:hover{color:#fff;border-color:#fff}
+#lb .x{position:absolute;top:18px;right:24px;color:#fff;font-size:26px;line-height:1;cursor:pointer;opacity:.6;transition:.3s}
+#lb .x:hover{opacity:1;transform:rotate(90deg)}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:30px;
+  cursor:pointer;opacity:.45;transition:.3s;padding:20px;user-select:none}
+#lb .nav:hover{opacity:1}
+#lb .prev{left:8px}#lb .next{right:8px}
+#lb .count{position:absolute;top:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);
+  font-size:11px;letter-spacing:.22em}
+
+/* ============ 动效 ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 响应式 ============ */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:96px}
+  .hero-right{height:56vh;margin:0 -20px}
+  .hero-left{padding:40px 0 40px}
+  .rail{display:none}
+  .resume{grid-template-columns:1fr}
+  .idx-row{grid-template-columns:54px 1fr 30px}
+  .idx-type{display:none}
+  .dw-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+  .scrollcue{display:none}
+}
+@media(max-width:680px){
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .meta>div:nth-child(2n){border-right:none}
+  .meta>div:nth-child(n+3){border-top:1px solid var(--line-s)}
+  .cols-2,.cols-3,.dw-grid.cols-3,.vert{grid-template-columns:1fr}
+  nav.links{gap:14px;font-size:11px}
+  .brand b{font-size:12px}
+  .brand i{display:none}
+  .end-grid{grid-template-columns:1fr}
+  .sec-num{font-size:44px}
+  #peek{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bar"></div>
+
+<header class="nav" id="nav">
+  <div class="brand"><i></i><b>张保成</b><span style="opacity:.55;font-size:11px">PORTFOLIO 2026</span></div>
+  <nav class="links">
+    <a href="#profile">简历</a>
+    <a href="#index">目录</a>
+    <a href="#p01">作品</a>
+    <a href="#end">联系</a>
+  </nav>
+</header>
+
+<!-- ============ 封面 ============ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="kicker"><em></em>LANDSCAPE ARCHITECTURE PORTFOLIO</div>
+    <h1 class="display">景由心生<span>境造自然</span></h1>
+    <p class="hero-sub">景观设计作品集 · 2023—2026</p>
+    <div class="hero-line"></div>
+    <div class="hero-meta">
+      <span>张保成</span>
+      <span>环境设计（景观方向）</span>
+      <span>学号 23350319</span>
+      <span>上海师范大学天华学院</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="track">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqZVbzzyBoAP0dxePHrcLkY4nxY" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CqHub6i81oab1Ex3MpBcxw7nnZc" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2sebwtNPotVWgxJ9xNcJ1jbnnd" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZWbDbqNcOoCkKbxG0CMcr7JCnSd" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqZVbzzyBoAP0dxePHrcLkY4nxY" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CqHub6i81oab1Ex3MpBcxw7nnZc" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2sebwtNPotVWgxJ9xNcJ1jbnnd" alt="作品预览">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZWbDbqNcOoCkKbxG0CMcr7JCnSd" alt="作品预览">
+    </div>
+  </div>
+  <div class="scrollcue"><em></em>SCROLL</div>
+</section>
+
+<!-- ============ 简历 ============ -->
+<section class="band" id="profile">
+  <div class="wrap">
+    <div class="sec-label"><span>Profile</span><i></i><span>01</span></div>
+    <div class="resume">
+      <div class="reveal">
+        <h2>关于我<em> / </em><br>从场地读到图纸</h2>
+        <p class="who">
+          环境设计专业（景观方向）本科在读，<br>
+          习惯先读懂一块场地，再决定动笔画什么。<br>
+          关注乡村更新、社区微更新与校园公共空间。
+        </p>
+        <div class="rblock">
+          <h4>Contribution</h4>
+          <ul>
+            <li><span>方案设计</span>场地分析 / 方案推演 / 空间叙事 / 植物配置</li>
+            <li><span>效果表现</span>SketchUp 建模 · Enscape 实时渲染 · 后期处理</li>
+            <li><span>施工图</span>总平面 · 竖向 · 铺装 · 定位 · 构造详图 · 种植设计</li>
+            <li><span>图面表达</span>展板编排 / 分析图绘制 / 图册装帧</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="rblock" style="margin-top:0">
+          <h4>Education</h4>
+          <ul>
+            <li><span>2023—</span>上海师范大学天华学院 · 艺术设计学院 · 环境设计（景观方向）</li>
+            <li><span>主修</span>景观设计 · 植物造景 · 计算机效果图表现 · 景观工程与技术 · 场地设计</li>
+          </ul>
+        </div>
+        <div class="rblock">
+          <h4>Selected Works</h4>
+          <ul>
+            <li><span>课程作业</span>乡村景观更新 · 校园花境 · 青年公园 · 红色叙事景观 · 校园生态绿地</li>
+            <li><span>专业实践</span>景观工程施工图 · 室内施工图 · 公共城市家具设计</li>
+          </ul>
+        </div>
+        <div class="rblock">
+          <h4>Software</h4>
+          <div class="skills">
+            <span>SketchUp</span><span>Enscape</span><span>AutoCAD</span>
+            <span>Photoshop</span><span>InDesign</span><span>Illustrator</span><span>手绘表达</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 目录 ============ -->
+<section class="band" id="index" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label"><span>Contents</span><i></i><span>02</span></div>
+    <div class="idx reveal">
+      <a class="idx-row" href="#p01" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vm8RbdImuobUypxqWMvc9YbLnld">
+        <span class="idx-no">01</span>
+        <span class="idx-cn">曲水织园 · 丰乐新章</span>
+        <span class="idx-type">乡村景观更新设计</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p02" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2sebwtNPotVWgxJ9xNcJ1jbnnd">
+        <span class="idx-no">02</span>
+        <span class="idx-cn">暖晾闲坐</span>
+        <span class="idx-type">适老适幼社区微更新</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p03" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRpfb7tM9ouc68xcnDSc7TEVnLB">
+        <span class="idx-no">03</span>
+        <span class="idx-cn">HP LIFE 生态乐活</span>
+        <span class="idx-type">青年公园景观设计</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p04" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vb6cbGxIqoyrCZxw0Y3cRc3FnEc">
+        <span class="idx-no">04</span>
+        <span class="idx-cn">薪火小径</span>
+        <span class="idx-type">校园文化景观</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p05" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZWbDbqNcOoCkKbxG0CMcr7JCnSd">
+        <span class="idx-no">05</span>
+        <span class="idx-cn">筑畔 · 森氧绿洲</span>
+        <span class="idx-type">校园生态景观</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p06" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wbf1bJU8toyt9ExxooNc127nnYj">
+        <span class="idx-no">06</span>
+        <span class="idx-cn">岁华叠翠</span>
+        <span class="idx-type">校园植物花境设计</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p11" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CqHub6i81oab1Ex3MpBcxw7nnZc">
+        <span class="idx-no">07</span>
+        <span class="idx-cn">循木见沪 · 材艺永续</span>
+        <span class="idx-type">公共城市家具设计</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p08" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BgHSbhV65o73cfxv9i1cFMu8nNh">
+        <span class="idx-no">08</span>
+        <span class="idx-cn">新渔 · 晴伞曲境</span>
+        <span class="idx-type">公共空间 · 街道界面</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p09" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JE6Sbz9FJor0Aax1J5kcAOGpn7c">
+        <span class="idx-no">09</span>
+        <span class="idx-cn">校园建筑景观配套</span>
+        <span class="idx-type">建筑外环境设计</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p10" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SPJNbufXHogPWuxZp7ncvhnsn4R">
+        <span class="idx-no">10</span>
+        <span class="idx-cn">绿地空间景观广场</span>
+        <span class="idx-type">景观工程施工图</span>
+        <span class="idx-ar">↗</span>
+      </a><a class="idx-row" href="#p07" data-img="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qcq7btKhEo42hzxLiCKcx5A1nWd">
+        <span class="idx-no">11</span>
+        <span class="idx-cn">住宅室内施工图</span>
+        <span class="idx-type">室内工程施工图</span>
+        <span class="idx-ar">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+<img id="peek" src="" alt="">
+
+<!-- ============ 作品 ============ -->
+<main class="wrap">
+
+  <section class="project" id="p01">
+    <header class="sec-head reveal">
+      <div class="sec-num">01</div>
+      <div class="sec-txt">
+        <h2>曲水织园 · 丰乐新章</h2>
+        <p class="en">QU SHUI ZHI YUAN / Rural Landscape Renewal</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>乡村景观更新设计</dd></div><div><dt>场地</dt><dd>上海市 · 丰乐村</dd></div><div><dt>设计时间</dt><dd>2026</dd></div><div><dt>设计内容</dt><dd>总体方案 · 节点深化</dd></div></dl>
+    
+      <p class="lead">丰乐村的水网与稻田构成了场地的原始骨架。设计不试图改造这份骨架，而是顺着它的纹理织入新的公共生活——以“曲水”为线，串起林间、滨水、稻田三组轻量节点，让生产性的农田同时成为可停留、可观看、可参与的景观。</p>
+      <div class="tags"><span class="tag">低干预</span><span class="tag">模块化</span><span class="tag">生态驳岸</span><span class="tag">乡土植物</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vm8RbdImuobUypxqWMvc9YbLnld" data-cap="设计展板 · 区位 / 分析 / 总平 / 剖透视">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vm8RbdImuobUypxqWMvc9YbLnld" alt="曲水织园 · 丰乐新章 设计展板 · 区位 / 分析 / 总平 / 剖透视" loading="lazy">
+        <figcaption>设计展板 · 区位 / 分析 / 总平 / 剖透视<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid vert">
+        <figure class="shot vshot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqZVbzzyBoAP0dxePHrcLkY4nxY" data-cap="田园核心区 · 整体鸟瞰">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FqZVbzzyBoAP0dxePHrcLkY4nxY" alt="田园核心区 · 整体鸟瞰" loading="lazy">
+          <figcaption>田园核心区 · 整体鸟瞰</figcaption>
+        </figure>
+        <figure class="shot vshot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONIkbR7epo68QMxJDaJcSNDZnnb" data-cap="水岸与稻田界面 · 分区深化">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ONIkbR7epo68QMxJDaJcSNDZnnb" alt="水岸与稻田界面 · 分区深化" loading="lazy">
+          <figcaption>水岸与稻田界面 · 分区深化</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p02">
+    <header class="sec-head reveal">
+      <div class="sec-num">02</div>
+      <div class="sec-txt">
+        <h2>暖晾闲坐</h2>
+        <p class="en">WARM DRYING &amp; IDLE SITTING / Community Micro-renewal</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>适老适幼社区微更新</dd></div><div><dt>场地</dt><dd>上海嘉定 · 桃园公寓</dd></div><div><dt>设计时间</dt><dd>2025</dd></div><div><dt>设计内容</dt><dd>概念 · 模块原型 · 构造</dd></div></dl>
+    
+      <p class="lead">老小区最缺的往往不是面积，而是“能坐下来”的地方。设计以一组可复用的模块回应晾晒、闲坐、看护儿童三种高频行为——廊架提供遮蔽，坐凳提供停留，矮墙划出安全边界，让一块边角空地在一天之内被不同人群轮流使用。</p>
+      <div class="tags"><span class="tag">空间复用</span><span class="tag">适老化</span><span class="tag">模块化构件</span><span class="tag">低成本</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2sebwtNPotVWgxJ9xNcJ1jbnnd" data-cap="设计展板 A · 背景 / 彩平 / 爆炸图">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2sebwtNPotVWgxJ9xNcJ1jbnnd" alt="暖晾闲坐 设计展板 A · 背景 / 彩平 / 爆炸图" loading="lazy">
+        <figcaption>设计展板 A · 背景 / 彩平 / 爆炸图<span class="hint">点击查看大图</span></figcaption>
+      </figure>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KBW3bCDmsoz37VxSbMbcGKuRnjh" data-cap="设计展板 B · 节点构造 / 前后对比">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KBW3bCDmsoz37VxSbMbcGKuRnjh" alt="暖晾闲坐 设计展板 B · 节点构造 / 前后对比" loading="lazy">
+        <figcaption>设计展板 B · 节点构造 / 前后对比<span class="hint">点击查看大图</span></figcaption>
+      </figure>
+  </section>
+  <section class="project" id="p03">
+    <header class="sec-head reveal">
+      <div class="sec-num">03</div>
+      <div class="sec-txt">
+        <h2>HP LIFE 生态乐活</h2>
+        <p class="en">HP LIFE / BOQUAN YOUTH PARK</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>青年公园景观设计</dd></div><div><dt>课程</dt><dd>计算机效果图表现</dd></div><div><dt>指导教师</dt><dd>王嫣</dd></div><div><dt>设计时间</dt><dd>2025</dd></div></dl>
+    
+      <p class="lead">把一块规整的城市绿地组织成波圈状的连续公共空间。圆形廊架、中心水景与林下花境沿主环铺展，用铺装的材质与色彩差异划分功能，让青年人的运动、社交与独处各得其所。</p>
+      <div class="tags"><span class="tag">现代简约</span><span class="tag">波圈空间</span><span class="tag">圆形廊架</span><span class="tag">雨水景观</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRpfb7tM9ouc68xcnDSc7TEVnLB" data-cap="设计展板 · 平面 / 五图分析 / 效果展示">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PRpfb7tM9ouc68xcnDSc7TEVnLB" alt="HP LIFE 生态乐活 设计展板 · 平面 / 五图分析 / 效果展示" loading="lazy">
+        <figcaption>设计展板 · 平面 / 五图分析 / 效果展示<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z8yAbOxFuomZ6VxOwSRcNH3vnPf" data-cap="中心水景 · 环形叠水">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z8yAbOxFuomZ6VxOwSRcNH3vnPf" alt="中心水景 · 环形叠水" loading="lazy">
+          <figcaption>中心水景 · 环形叠水</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ha5lbMFC9oVrvExIlXdcnkGsnHg" data-cap="圆形廊架广场">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ha5lbMFC9oVrvExIlXdcnkGsnHg" alt="圆形廊架广场" loading="lazy">
+          <figcaption>圆形廊架广场</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOk7b8CyrogtCexexJacXqvSntf" data-cap="林下花境与廊下空间">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOk7b8CyrogtCexexJacXqvSntf" alt="林下花境与廊下空间" loading="lazy">
+          <figcaption>林下花境与廊下空间</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SO0VbrWD3oqtP1x4Q6JcGI1CnKe" data-cap="主入口广场透视">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SO0VbrWD3oqtP1x4Q6JcGI1CnKe" alt="主入口广场透视" loading="lazy">
+          <figcaption>主入口广场透视</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p04">
+    <header class="sec-head reveal">
+      <div class="sec-num">04</div>
+      <div class="sec-txt">
+        <h2>薪火小径</h2>
+        <p class="en">XIN HUO XIAO JING / Campus Red Narrative</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>校园文化景观</dd></div><div><dt>主题</dt><dd>长征精神叙事营造</dd></div><div><dt>设计时间</dt><dd>2026</dd></div><div><dt>设计内容</dt><dd>叙事流线 · 节点设计</dd></div></dl>
+    
+      <p class="lead">红色主题景观最容易落入符号堆砌。这里换了一种做法：用木构阵列表达队伍与方向，用红色折线坐墙暗示险阻，用粗糙铺装模拟行路之难——把“精神”转译为可被身体感知的空间节奏，而不是贴在墙上的标语。</p>
+      <div class="tags"><span class="tag">空间叙事</span><span class="tag">木构阵列</span><span class="tag">红色文化</span><span class="tag">材质对比</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vb6cbGxIqoyrCZxw0Y3cRc3FnEc" data-cap="场地整体鸟瞰">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vb6cbGxIqoyrCZxw0Y3cRc3FnEc" alt="薪火小径 场地整体鸟瞰" loading="lazy">
+        <figcaption>场地整体鸟瞰<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PzM7bzPuYovRgPxVVm6cbFb7npj" data-cap="入口廊架 · 阵列透视">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PzM7bzPuYovRgPxVVm6cbFb7npj" alt="入口廊架 · 阵列透视" loading="lazy">
+          <figcaption>入口廊架 · 阵列透视</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAhBb5uVTo9oSAxdwuUcvFd9nWh" data-cap="核心节点 · 红色折线与木构阵列">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MAhBb5uVTo9oSAxdwuUcvFd9nWh" alt="核心节点 · 红色折线与木构阵列" loading="lazy">
+          <figcaption>核心节点 · 红色折线与木构阵列</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p05">
+    <header class="sec-head reveal">
+      <div class="sec-num">05</div>
+      <div class="sec-txt">
+        <h2>筑畔 · 森氧绿洲</h2>
+        <p class="en">ZHU PAN / Campus Symbiosis</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>校园生态景观</dd></div><div><dt>场地</dt><dd>建筑旁坡地</dd></div><div><dt>设计时间</dt><dd>2026</dd></div><div><dt>设计内容</dt><dd>地形 · 雨洪 · 植物</dd></div></dl>
+    
+      <p class="lead">场地原本是一块被建筑挤压的坡地。设计顺势而为：借原有高差塑出缓坡草地与下沉水体，用中心水面调蓄雨水，配合透水铺装与植草沟完成场地的自然渗蓄；古井被保留下来，成为整片绿洲的叙事起点。</p>
+      <div class="tags"><span class="tag">微地形</span><span class="tag">雨洪调蓄</span><span class="tag">透水铺装</span><span class="tag">古井保留</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZWbDbqNcOoCkKbxG0CMcr7JCnSd" data-cap="设计展板 · 区位 / 分区 / 流线 / 雨洪 / 地形">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZWbDbqNcOoCkKbxG0CMcr7JCnSd" alt="筑畔 · 森氧绿洲 设计展板 · 区位 / 分区 / 流线 / 雨洪 / 地形" loading="lazy">
+        <figcaption>设计展板 · 区位 / 分区 / 流线 / 雨洪 / 地形<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ICIAbURIUojexTxpLSockO5CnOf" data-cap="中心水体 · 静水与倒影">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ICIAbURIUojexTxpLSockO5CnOf" alt="中心水体 · 静水与倒影" loading="lazy">
+          <figcaption>中心水体 · 静水与倒影</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VrTwbrvZaoOEw7xx6nJcNiEfnCd" data-cap="缓坡林地 · 疏林草地">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VrTwbrvZaoOEw7xx6nJcNiEfnCd" alt="缓坡林地 · 疏林草地" loading="lazy">
+          <figcaption>缓坡林地 · 疏林草地</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ss85b3yvBo1Mm8xGJP9c2f8anHb" data-cap="古井节点 · 记忆场所">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ss85b3yvBo1Mm8xGJP9c2f8anHb" alt="古井节点 · 记忆场所" loading="lazy">
+          <figcaption>古井节点 · 记忆场所</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HvjgbXwswoJqORxbpz1creWGn3d" data-cap="水岸近景 · 石与水生植物">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HvjgbXwswoJqORxbpz1creWGn3d" alt="水岸近景 · 石与水生植物" loading="lazy">
+          <figcaption>水岸近景 · 石与水生植物</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p06">
+    <header class="sec-head reveal">
+      <div class="sec-num">06</div>
+      <div class="sec-txt">
+        <h2>岁华叠翠</h2>
+        <p class="en">SUI HUA DIE CUI / Perennial Planting Design</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>校园植物花境设计</dd></div><div><dt>课程</dt><dd>植物造景设计</dd></div><div><dt>指导教师</dt><dd>张英</dd></div><div><dt>设计时间</dt><dd>2025</dd></div></dl>
+    
+      <p class="lead">以上海乡土植物为主体，在校园滨水绿地组织一条四季有景的花境带。上层以常绿乔木定骨架，中层用花灌木控制色彩节奏，下层以宿根花卉与观赏草铺陈质感，追求“自然、饱满、有野趣”的群落感，而不是整齐划一的花坛。</p>
+      <div class="tags"><span class="tag">花境</span><span class="tag">乡土植物</span><span class="tag">季相</span><span class="tag">复层群落</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wbf1bJU8toyt9ExxooNc127nnYj" data-cap="设计展板 · 配置表 / 总平 / 组团效果">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wbf1bJU8toyt9ExxooNc127nnYj" alt="岁华叠翠 设计展板 · 配置表 / 总平 / 组团效果" loading="lazy">
+        <figcaption>设计展板 · 配置表 / 总平 / 组团效果<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B3Hobcd7IoEMJJxaQh3cq3dFnDg" data-cap="河道转角 · 花境透视">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B3Hobcd7IoEMJJxaQh3cq3dFnDg" alt="河道转角 · 花境透视" loading="lazy">
+          <figcaption>河道转角 · 花境透视</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YjavbsemHoze2Hxo45fcfGFenXg" data-cap="花境组团 · 鸟瞰细节">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YjavbsemHoze2Hxo45fcfGFenXg" alt="花境组团 · 鸟瞰细节" loading="lazy">
+          <figcaption>花境组团 · 鸟瞰细节</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p11">
+    <header class="sec-head reveal">
+      <div class="sec-num">07</div>
+      <div class="sec-txt">
+        <h2>循木见沪 · 材艺永续</h2>
+        <p class="en">XUN MU JIAN HU / Urban Furniture</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>公共城市家具设计</dd></div><div><dt>课程</dt><dd>材料与构造</dd></div><div><dt>指导教师</dt><dd>张英</dd></div><div><dt>设计时间</dt><dd>2025</dd></div></dl>
+    
+      <p class="lead">回收上海老洋房的木质构件与旧里弄的金属余料，与本地再生塑料、可降解涂料拼接成一组模块化座椅。废旧木材的岁月纹理与金属的工业冷感并置，形态取自黄浦江的波浪与石库门的层叠——材料的循环，同时也是城市记忆的循环。</p>
+      <div class="tags"><span class="tag">材料再生</span><span class="tag">在地文化</span><span class="tag">模块化</span><span class="tag">低碳</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CqHub6i81oab1Ex3MpBcxw7nnZc" data-cap="设计展板 · 核心理念 / 材料创新 / 平立剖 / 预览">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CqHub6i81oab1Ex3MpBcxw7nnZc" alt="循木见沪 · 材艺永续 设计展板 · 核心理念 / 材料创新 / 平立剖 / 预览" loading="lazy">
+        <figcaption>设计展板 · 核心理念 / 材料创新 / 平立剖 / 预览<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HtLxbRqigoEpZrxUYQAcKiqfnDb" data-cap="草坪场景 · 模块组合">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HtLxbRqigoEpZrxUYQAcKiqfnDb" alt="草坪场景 · 模块组合" loading="lazy">
+          <figcaption>草坪场景 · 模块组合</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KdZFbKcg4oU9NpxHMfNcdAxVnSb" data-cap="线性组合 · 带状坐凳">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KdZFbKcg4oU9NpxHMfNcdAxVnSb" alt="线性组合 · 带状坐凳" loading="lazy">
+          <figcaption>线性组合 · 带状坐凳</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LIVabL0eooLNqAxRsXDc011Dnhh" data-cap="林下场景 · 人尺度">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LIVabL0eooLNqAxRsXDc011Dnhh" alt="林下场景 · 人尺度" loading="lazy">
+          <figcaption>林下场景 · 人尺度</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFS0bxRDmoVu0cxFcyscpbBVnff" data-cap="单人使用 · 靠背单元">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFS0bxRDmoVu0cxFcyscpbBVnff" alt="单人使用 · 靠背单元" loading="lazy">
+          <figcaption>单人使用 · 靠背单元</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p08">
+    <header class="sec-head reveal">
+      <div class="sec-num">08</div>
+      <div class="sec-txt">
+        <h2>新渔 · 晴伞曲境</h2>
+        <p class="en">XIN YU / UMBRELLA-SHADE PUBLIC SPACE</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>公共空间 · 街道界面</dd></div><div><dt>课程</dt><dd>材料与构造</dd></div><div><dt>指导教师</dt><dd>张英</dd></div><div><dt>设计时间</dt><dd>2025</dd></div></dl>
+    
+      <p class="lead">城市街角、滨水的碎片空间常因硬质界面显得生硬，也缺少停留的休憩处。设计以晴伞为形态母题，用曲线形的空间边界柔化街道路口，把“遮挡—停留—通行”压缩进一条连续带状空间，让路过的行人也愿意坐一会儿。</p>
+      <div class="tags"><span class="tag">晴伞遮阳</span><span class="tag">步道休憩</span><span class="tag">曲线边界</span><span class="tag">材料配置</span></div>
+      <figure class="board reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BgHSbhV65o73cfxv9i1cFMu8nNh" data-cap="设计展板 · 构思 / 材料配置 / CAD 平面 / 节点">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BgHSbhV65o73cfxv9i1cFMu8nNh" alt="新渔 · 晴伞曲境 设计展板 · 构思 / 材料配置 / CAD 平面 / 节点" loading="lazy">
+        <figcaption>设计展板 · 构思 / 材料配置 / CAD 平面 / 节点<span class="hint">点击查看大图</span></figcaption>
+      </figure><div class="shot-grid cols-3">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MByjbAV3ao5RFvxh0edcivG2n1c" data-cap="转角空地 · 花池坐凳组合">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MByjbAV3ao5RFvxh0edcivG2n1c" alt="转角空地 · 花池坐凳组合" loading="lazy">
+          <figcaption>转角空地 · 花池坐凳组合</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B57Fbgrvho4xArxthATcAkCEnKO" data-cap="街角界面 · 坐凳布置">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B57Fbgrvho4xArxthATcAkCEnKO" alt="街角界面 · 坐凳布置" loading="lazy">
+          <figcaption>街角界面 · 坐凳布置</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpTBb7D3yoFWa2xR67McoApTnie" data-cap="滨水栈道 · 弧形坐凳">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpTBb7D3yoFWa2xR67McoApTnie" alt="滨水栈道 · 弧形坐凳" loading="lazy">
+          <figcaption>滨水栈道 · 弧形坐凳</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cw0hbDVGRoUr3pxSVhscVznHnFd" data-cap="节点近景 · 材质与坐面">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cw0hbDVGRoUr3pxSVhscVznHnFd" alt="节点近景 · 材质与坐面" loading="lazy">
+          <figcaption>节点近景 · 材质与坐面</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DQm7bmh0wohrukxFHITcsYrTnTc" data-cap="场地关系 · 鸟瞰">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DQm7bmh0wohrukxFHITcsYrTnTc" alt="场地关系 · 鸟瞰" loading="lazy">
+          <figcaption>场地关系 · 鸟瞰</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p09">
+    <header class="sec-head reveal">
+      <div class="sec-num">09</div>
+      <div class="sec-txt">
+        <h2>校园建筑景观配套</h2>
+        <p class="en">CAMPUS FACADE &amp; STREETSCAPE</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>建筑外环境设计</dd></div><div><dt>设计内容</dt><dd>立面界面 · 道路景观</dd></div><div><dt>设计时间</dt><dd>2025</dd></div><div><dt>表现</dt><dd>Enscape 实时渲染</dd></div></dl>
+    
+      <p class="lead">处理建筑与场地之间的“边界”：沿街界面用疏植乔木软化体量，建筑基座以低矮灌木收边，人行与车行之间用绿带分隔。目标不是制造景观点，而是让一栋普通的校园建筑在街道上显得得体。</p>
+      <div class="tags"><span class="tag">界面软化</span><span class="tag">疏植乔木</span><span class="tag">交通分离</span><span class="tag">日常性</span></div><div class="shot-grid cols-2">
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JE6Sbz9FJor0Aax1J5kcAOGpn7c" data-cap="沿街界面 · 骑行与步行">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JE6Sbz9FJor0Aax1J5kcAOGpn7c" alt="沿街界面 · 骑行与步行" loading="lazy">
+          <figcaption>沿街界面 · 骑行与步行</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PLxPbUFuuoWXXwx3AuacarranZd" data-cap="临水建筑 · 正立面">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PLxPbUFuuoWXXwx3AuacarranZd" alt="临水建筑 · 正立面" loading="lazy">
+          <figcaption>临水建筑 · 正立面</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZgZ5b0JjJoEdWsxjfUhczTwTnoe" data-cap="建筑基座 · 道路界面">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZgZ5b0JjJoEdWsxjfUhczTwTnoe" alt="建筑基座 · 道路界面" loading="lazy">
+          <figcaption>建筑基座 · 道路界面</figcaption>
+        </figure>
+        <figure class="shot reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OQDHbKsJFoRtxzxcUV3cbLkhnre" data-cap="教学楼转角 · 绿带收边">
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OQDHbKsJFoRtxzxcUV3cbLkhnre" alt="教学楼转角 · 绿带收边" loading="lazy">
+          <figcaption>教学楼转角 · 绿带收边</figcaption>
+        </figure></div>
+  </section>
+  <section class="project" id="p10">
+    <header class="sec-head reveal">
+      <div class="sec-num">10</div>
+      <div class="sec-txt">
+        <h2>绿地空间景观广场</h2>
+        <p class="en">PLAZA LANDSCAPE / Construction Documents</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>景观工程施工图</dd></div><div><dt>图纸数量</dt><dd>18 张</dd></div><div><dt>设计时间</dt><dd>2026</dd></div><div><dt>设计内容</dt><dd>总图 · 详图 · 种植</dd></div></dl>
+    
+      <p class="lead">方案只有落到图纸上才具备建造的可能。本项目完成从总平面、竖向、铺装、定位到木亭与水池构造、种植设计的全套施工图，重点解决标高控制、材料做法与节点交接三个最容易在现场出问题的环节。</p>
+      <div class="tags"><span class="tag">施工图</span><span class="tag">竖向控制</span><span class="tag">构造详图</span><span class="tag">种植设计</span></div>
+      <div class="dw-group">
+        <div class="dw-head reveal"><span>01</span><h3>总图系统 · GENERAL PLAN</h3><em>8 张</em></div>
+        <div class="dw-grid cols-2">
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SPJNbufXHogPWuxZp7ncvhnsn4R" data-cap="图册封面">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SPJNbufXHogPWuxZp7ncvhnsn4R" alt="图册封面" loading="lazy"></div>
+            <figcaption>图册封面</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IJPQbECLBoF783xTxm2cpIP9npb" data-cap="图纸目录">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IJPQbECLBoF783xTxm2cpIP9npb" alt="图纸目录" loading="lazy"></div>
+            <figcaption>图纸目录</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRTQbrPI8oB2R6xzZBpckI8cn3g" data-cap="总平面图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRTQbrPI8oB2R6xzZBpckI8cn3g" alt="总平面图" loading="lazy"></div>
+            <figcaption>总平面图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X6O9buX8Ioa5n0xOtOWccEQinSe" data-cap="分区索引图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X6O9buX8Ioa5n0xOtOWccEQinSe" alt="分区索引图" loading="lazy"></div>
+            <figcaption>分区索引图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TUZZbIZG5opqIlxU8Pwcrc9rne0" data-cap="景观铺装总平面图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TUZZbIZG5opqIlxU8Pwcrc9rne0" alt="景观铺装总平面图" loading="lazy"></div>
+            <figcaption>景观铺装总平面图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZZUcbcvUMotsTnxya3jcAZO9nTE" data-cap="景观竖向平面图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZZUcbcvUMotsTnxya3jcAZO9nTE" alt="景观竖向平面图" loading="lazy"></div>
+            <figcaption>景观竖向平面图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UstWbsK18oFLSsxzdnZcYaSdnPh" data-cap="景观尺寸平面图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UstWbsK18oFLSsxzdnZcYaSdnPh" alt="景观尺寸平面图" loading="lazy"></div>
+            <figcaption>景观尺寸平面图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CxHub0WsBoutBzxqTYEcSM9ynRe" data-cap="景观定位图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CxHub0WsBoutBzxqTYEcSM9ynRe" alt="景观定位图" loading="lazy"></div>
+            <figcaption>景观定位图</figcaption>
+          </figure></div>
+      </div>
+      <div class="dw-group">
+        <div class="dw-head reveal"><span>02</span><h3>构筑物详图 · DETAILS</h3><em>6 张</em></div>
+        <div class="dw-grid cols-2">
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OKUebnbtcoAz8Uxl19tcLkwhnYc" data-cap="木亭做法详图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OKUebnbtcoAz8Uxl19tcLkwhnYc" alt="木亭做法详图" loading="lazy"></div>
+            <figcaption>木亭做法详图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfxLbvryboz0mPxbCH4cfnPAn8f" data-cap="木亭底面图 · 节点图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfxLbvryboz0mPxbCH4cfnPAn8f" alt="木亭底面图 · 节点图" loading="lazy"></div>
+            <figcaption>木亭底面图 · 节点图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C3HkbhGP2odzicxwQi5c76rgnif" data-cap="水池平面索引图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C3HkbhGP2odzicxwQi5c76rgnif" alt="水池平面索引图" loading="lazy"></div>
+            <figcaption>水池平面索引图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3L6bnq5GoEx2exUagNcE12NnAf" data-cap="水池池底 · 池壁详图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3L6bnq5GoEx2exUagNcE12NnAf" alt="水池池底 · 池壁详图" loading="lazy"></div>
+            <figcaption>水池池底 · 池壁详图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CsMtbYZ4yop3eRxTJyjchF0LnUh" data-cap="水池泵房详图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CsMtbYZ4yop3eRxTJyjchF0LnUh" alt="水池泵房详图" loading="lazy"></div>
+            <figcaption>水池泵房详图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LFBybyq56ourCJxy7CIcV3Odn7d" data-cap="水池溢水坑详图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LFBybyq56ourCJxy7CIcV3Odn7d" alt="水池溢水坑详图" loading="lazy"></div>
+            <figcaption>水池溢水坑详图</figcaption>
+          </figure></div>
+      </div>
+      <div class="dw-group">
+        <div class="dw-head reveal"><span>03</span><h3>种植设计 · PLANTING</h3><em>4 张</em></div>
+        <div class="dw-grid cols-2">
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/So5WbGS3Fode29xhOiSc352UnGc" data-cap="种植设计说明">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/So5WbGS3Fode29xhOiSc352UnGc" alt="种植设计说明" loading="lazy"></div>
+            <figcaption>种植设计说明</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HKTYbhI9ooxdZfxHIb3cbgfAnXb" data-cap="上木种植图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HKTYbhI9ooxdZfxHIb3cbgfAnXb" alt="上木种植图" loading="lazy"></div>
+            <figcaption>上木种植图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPJfbeVTSojojxxNIZNci9T5nDb" data-cap="下木种植图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JPJfbeVTSojojxxNIZNci9T5nDb" alt="下木种植图" loading="lazy"></div>
+            <figcaption>下木种植图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WF3ybaNMjoFYOGxgCGLclCkBnDb" data-cap="苗木表">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WF3ybaNMjoFYOGxgCGLclCkBnDb" alt="苗木表" loading="lazy"></div>
+            <figcaption>苗木表</figcaption>
+          </figure></div>
+      </div>
+  </section>
+  <section class="project" id="p07">
+    <header class="sec-head reveal">
+      <div class="sec-num">11</div>
+      <div class="sec-txt">
+        <h2>住宅室内施工图</h2>
+        <p class="en">RESIDENTIAL INTERIOR / Construction Documents</p>
+      </div>
+    </header>
+    <dl class="meta reveal"><div><dt>项目类型</dt><dd>室内工程施工图</dd></div><div><dt>图纸数量</dt><dd>7 张</dd></div><div><dt>设计时间</dt><dd>2026</dd></div><div><dt>设计内容</dt><dd>平面 · 顶面 · 立面</dd></div></dl>
+    
+      <p class="lead">以一套住宅户型为载体，完成从原始户型、墙体拆改、地坪布置到灯具吊顶、开关连线与立面索引的室内施工图表达，重点训练图层的规范性、索引的完整性与各专业图纸之间的一致性。</p>
+      <div class="tags"><span class="tag">施工图</span><span class="tag">图层规范</span><span class="tag">索引完整</span><span class="tag">专业协同</span></div>
+      <div class="dw-group">
+        <div class="dw-head reveal"><span>01</span><h3>平面系统 · PLAN</h3><em>4 张</em></div>
+        <div class="dw-grid cols-2">
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qcq7btKhEo42hzxLiCKcx5A1nWd" data-cap="原始户型图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qcq7btKhEo42hzxLiCKcx5A1nWd" alt="原始户型图" loading="lazy"></div>
+            <figcaption>原始户型图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KHEJbUzHOoi3flxISAbcmc3bnad" data-cap="墙体破拆图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KHEJbUzHOoi3flxISAbcmc3bnad" alt="墙体破拆图" loading="lazy"></div>
+            <figcaption>墙体破拆图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DOS8bH3qOofMJtx9XqMcYa4DnFh" data-cap="地坪布置图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DOS8bH3qOofMJtx9XqMcYa4DnFh" alt="地坪布置图" loading="lazy"></div>
+            <figcaption>地坪布置图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OMeXbOIeeoSWkMx5gIrcBpttnih" data-cap="立面索引图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OMeXbOIeeoSWkMx5gIrcBpttnih" alt="立面索引图" loading="lazy"></div>
+            <figcaption>立面索引图</figcaption>
+          </figure></div>
+      </div>
+      <div class="dw-group">
+        <div class="dw-head reveal"><span>02</span><h3>顶面与立面 · CEILING &amp; ELEVATION</h3><em>3 张</em></div>
+        <div class="dw-grid cols-2">
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H4kHbp23Ko7MT5xVIwlcYbeDnjU" data-cap="灯具吊顶图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H4kHbp23Ko7MT5xVIwlcYbeDnjU" alt="灯具吊顶图" loading="lazy"></div>
+            <figcaption>灯具吊顶图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RSwwbPVpvoU7v4xYkvKcTHIsnUf" data-cap="开关连线图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RSwwbPVpvoU7v4xYkvKcTHIsnUf" alt="开关连线图" loading="lazy"></div>
+            <figcaption>开关连线图</figcaption>
+          </figure>
+          <figure class="dw reveal" data-full="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KkOXbULyCowbJixS8OZcxfSrnAc" data-cap="立面图">
+            <div class="dw-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KkOXbULyCowbJixS8OZcxfSrnAc" alt="立面图" loading="lazy"></div>
+            <figcaption>立面图</figcaption>
+          </figure></div>
+      </div>
+  </section>
+</main>
+
+<!-- ============ 封底 ============ -->
+<footer class="end" id="end">
+  <div class="wrap">
+    <div class="big">THANK YOU</div>
+    <p class="thanks">谢谢观看</p>
+    <div class="end-grid">
+      <div>
+        <h5>Contact</h5>
+        <p>张保成<br>
+        <span class="lb">邮箱</span><a href="mailto:1127508270@qq.com">1127508270@qq.com</a><br>
+        <span class="lb">电话</span><a href="tel:13679446826">136 7944 6826</a></p>
+      </div>
+      <div>
+        <h5>School</h5>
+        <p>上海师范大学天华学院<br>艺术设计学院<br>环境设计（景观方向）</p>
+      </div>
+      <div>
+        <h5>Note</h5>
+        <p><b>个人优点：</b>热爱观察场地与空间细节，习惯在理性逻辑里保留感性想象。善于耐心打磨方案，愿意反复推敲细节，在设计中兼顾功能、氛围与人的感受。</p>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 ZHANG BAOCHENG · PORTFOLIO</span><span>景由心生 · 境造自然</span></div>
+  </div>
+</footer>
+
+<div class="rail" id="rail"><a href="#p01" data-t="01"><i></i></a><a href="#p02" data-t="02"><i></i></a><a href="#p03" data-t="03"><i></i></a><a href="#p04" data-t="04"><i></i></a><a href="#p05" data-t="05"><i></i></a><a href="#p06" data-t="06"><i></i></a><a href="#p11" data-t="07"><i></i></a><a href="#p08" data-t="08"><i></i></a><a href="#p09" data-t="09"><i></i></a><a href="#p10" data-t="10"><i></i></a><a href="#p07" data-t="11"><i></i></a></div>
+<a id="top" href="#top">↑</a>
+
+<div id="lb">
+  <span class="x" id="lbx">✕</span>
+  <span class="count" id="lbc"></span>
+  <span class="nav prev" id="lbp">‹</span>
+  <img id="lbi" src="" alt="">
+  <span class="nav next" id="lbn">›</span>
+  <div class="cap"><span id="lbcap"></span><a id="lborig" href="" target="_blank" rel="noopener">查看原图 ↗</a></div>
+</div>
+
+<script>
+/* 进度条 + 导航状态 */
+const bar=document.getElementById('bar'), nav=document.getElementById('nav'), topBtn=document.getElementById('top');
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  bar.style.width=(h>0?st/h*100:0)+'%';
+  nav.classList.toggle('on',st>60);
+  topBtn.classList.toggle('on',st>800);
+  const endEl=document.getElementById('end');
+  nav.classList.toggle('ondark', endEl.getBoundingClientRect().top < 76);
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* 入场动效 */
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* 目录悬停预览 */
+const peek=document.getElementById('peek');
+const fine=window.matchMedia('(pointer:fine)').matches;
+if(fine){
+  document.querySelectorAll('.idx-row').forEach(r=>{
+    r.addEventListener('mouseenter',()=>{peek.src=r.dataset.img;peek.classList.add('on')});
+    r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
+    r.addEventListener('mousemove',e=>{
+      const w=200,h=260;
+      let x=e.clientX+28, y=e.clientY-h/2;
+      if(x+w>window.innerWidth-20) x=e.clientX-w-28;
+      y=Math.max(16,Math.min(y,window.innerHeight-h-16));
+      peek.style.left=x+'px';peek.style.top=y+'px';
+    });
+  });
+}
+
+/* 右侧页码轨高亮 */
+const railLinks=[...document.querySelectorAll('.rail a')];
+const secs=railLinks.map(a=>document.querySelector(a.getAttribute('href')));
+const rio=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      const i=secs.indexOf(e.target);
+      railLinks.forEach((l,k)=>l.classList.toggle('act',k===i));
+    }
+  });
+},{threshold:0,rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s=>s&&rio.observe(s));
+
+/* 灯箱 */
+const zoomables=[...document.querySelectorAll('[data-full]')];
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),
+      lbcap=document.getElementById('lbcap'),lbc=document.getElementById('lbc');
+let cur=0;
+function show(i){
+  cur=(i+zoomables.length)%zoomables.length;
+  lbi.src=zoomables[cur].dataset.full;
+  lbcap.textContent=zoomables[cur].dataset.cap||'';
+  document.getElementById('lborig').href=zoomables[cur].dataset.full;
+  lbc.textContent=String(cur+1).padStart(2,'0')+' / '+String(zoomables.length).padStart(2,'0');
+}
+zoomables.forEach((el,i)=>el.addEventListener('click',()=>{show(i);lb.classList.add('on');document.body.style.overflow='hidden'}));
+function close(){lb.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();show(cur-1)};
+document.getElementById('lbn').onclick=e=>{e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')close();
+  if(e.key==='ArrowLeft')show(cur-1);
+  if(e.key==='ArrowRight')show(cur+1);
+});
+</script>
+</body>
+</html>
